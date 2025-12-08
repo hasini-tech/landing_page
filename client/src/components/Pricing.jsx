@@ -1,7 +1,22 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { FaUserMd, FaLeaf, FaDumbbell } from "react-icons/fa";
+import { ArrowRight } from "lucide-react";
 
 const Pricing = ({ onOpenEnquiryForm }) => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkWidth = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+    
+    checkWidth();
+    window.addEventListener('resize', checkWidth);
+    
+    return () => window.removeEventListener('resize', checkWidth);
+  }, []);
+
   const pricingPlans = [
     {
       icon: <FaUserMd size={26} />,
@@ -64,118 +79,203 @@ const Pricing = ({ onOpenEnquiryForm }) => {
     }
   };
 
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % pricingPlans.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + pricingPlans.length) % pricingPlans.length);
+  };
+
+  const goToSlide = (index) => {
+    setCurrentSlide(index);
+  };
+
   return (
     <section style={styles.section}>
-      <div style={styles.wrapper}>
-        {pricingPlans.map((plan, i) => (
-          <div
-            key={i}
-            style={{
-              ...styles.card,
-              ...(plan.isFeatured ? styles.featuredCard : styles.regularCard),
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-8px)")}
-            onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
-          >
-            <div style={{
-              ...styles.iconBox,
-              ...(plan.isFeatured ? styles.featuredIconBox : styles.regularIconBox)
-            }}>
-              {plan.icon}
+      <div style={styles.container}>
+        {isMobile ? (
+          <div style={styles.carouselContainer}>
+            <div style={styles.carouselWrapper}>
+              <div 
+                style={{
+                  ...styles.carouselTrack,
+                  transform: `translateX(-${currentSlide * 100}%)`,
+                }}
+              >
+                {pricingPlans.map((plan, i) => (
+                  <div key={i} style={styles.carouselSlide}>
+                    <PricingCard 
+                      plan={plan} 
+                      handleButtonClick={handleButtonClick}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <h2 style={{
-              ...styles.title,
-              ...(plan.isFeatured ? styles.featuredTitle : styles.regularTitle)
-            }}>
-              {plan.title}
-            </h2>
-            <p style={{
-              ...styles.subtitle,
-              ...(plan.isFeatured ? styles.featuredSubtitle : styles.regularSubtitle)
-            }}>
-              {plan.subtitle}
-            </p>
-
-            <div style={styles.priceBox}>
-              <span style={{
-                ...styles.currency,
-                ...(plan.isFeatured ? styles.featuredCurrency : styles.regularCurrency)
-              }}>
-                ₹
-              </span>
-              <span style={{
-                ...styles.price,
-                ...(plan.isFeatured ? styles.featuredPrice : styles.regularPrice)
-              }}>
-                {plan.price}
-              </span>
-              <span style={{
-                ...styles.duration,
-                ...(plan.isFeatured ? styles.featuredDuration : styles.regularDuration)
-              }}>
-                {plan.priceDetails}
-              </span>
-            </div>
-
-            <ul style={styles.list}>
-              {plan.features.map((f, index) => (
-                <li key={index} style={{
-                  ...styles.listItem,
-                  ...(plan.isFeatured ? styles.featuredListItem : styles.regularListItem)
-                }}>
-                  ✓ {f}
-                </li>
+            <div style={styles.dotsContainer}>
+              {pricingPlans.map((_, index) => (
+                <button
+                  key={index}
+                  style={{
+                    ...styles.dot,
+                    ...(currentSlide === index ? styles.activeDot : {}),
+                  }}
+                  onClick={() => goToSlide(index)}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
               ))}
-            </ul>
-
-            <div style={{
-              ...styles.idealBlock,
-              ...(plan.isFeatured ? styles.featuredIdealBlock : styles.regularIdealBlock)
-            }}>
-              <p style={{
-                ...styles.idealTitle,
-                ...(plan.isFeatured ? styles.featuredIdealTitle : styles.regularIdealTitle)
-              }}>
-                Ideal for
-              </p>
-              <p style={{
-                ...styles.idealText,
-                ...(plan.isFeatured ? styles.featuredIdealText : styles.regularIdealText)
-              }}>
-                {plan.idealFor}
-              </p>
             </div>
-
-            <button 
-              style={{
-                ...styles.button,
-                ...(plan.isFeatured ? styles.featuredButton : styles.regularButton)
-              }}
-              onClick={handleButtonClick}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-2px)";
-                if (plan.isFeatured) {
-                  e.currentTarget.style.boxShadow = "0 6px 20px rgba(255, 255, 255, 0.3)";
-                } else {
-                  e.currentTarget.style.boxShadow = "0 6px 20px rgba(0, 158, 105, 0.35)";
-                }
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                if (plan.isFeatured) {
-                  e.currentTarget.style.boxShadow = "none";
-                } else {
-                  e.currentTarget.style.boxShadow = "none";
-                }
-              }}
-            >
-              {plan.buttonText}
-            </button>
           </div>
-        ))}
+        ) : (
+          <div style={styles.wrapper}>
+            {pricingPlans.map((plan, i) => (
+              <PricingCard 
+                key={i}
+                plan={plan} 
+                handleButtonClick={handleButtonClick}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
+  );
+};
+
+const PricingCard = ({ plan, handleButtonClick }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <div
+      style={{
+        ...styles.card,
+        ...(plan.isFeatured ? styles.featuredCard : styles.regularCard),
+        transform: isHovered ? "translateY(-8px)" : "translateY(0)",
+      }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <div style={{
+        ...styles.iconBox,
+        ...(plan.isFeatured ? styles.featuredIconBox : styles.regularIconBox)
+      }}>
+        {plan.icon}
+      </div>
+
+      <h2 style={{
+        ...styles.title,
+        ...(plan.isFeatured ? styles.featuredTitle : styles.regularTitle)
+      }}>
+        {plan.title}
+      </h2>
+      <p style={{
+        ...styles.subtitle,
+        ...(plan.isFeatured ? styles.featuredSubtitle : styles.regularSubtitle)
+      }}>
+        {plan.subtitle}
+      </p>
+
+      <div style={styles.priceBox}>
+        <span style={{
+          ...styles.currency,
+          ...(plan.isFeatured ? styles.featuredCurrency : styles.regularCurrency)
+        }}>
+          ₹
+        </span>
+        <span style={{
+          ...styles.price,
+          ...(plan.isFeatured ? styles.featuredPrice : styles.regularPrice)
+        }}>
+          {plan.price}
+        </span>
+        <span style={{
+          ...styles.duration,
+          ...(plan.isFeatured ? styles.featuredDuration : styles.regularDuration)
+        }}>
+          {plan.priceDetails}
+        </span>
+      </div>
+
+      <ul style={styles.list}>
+        {plan.features.map((f, index) => (
+          <li key={index} style={{
+            ...styles.listItem,
+            ...(plan.isFeatured ? styles.featuredListItem : styles.regularListItem)
+          }}>
+            ✓ {f}
+          </li>
+        ))}
+      </ul>
+
+      <div style={{
+        ...styles.idealBlock,
+        ...(plan.isFeatured ? styles.featuredIdealBlock : styles.regularIdealBlock)
+      }}>
+        <p style={{
+          ...styles.idealTitle,
+          ...(plan.isFeatured ? styles.featuredIdealTitle : styles.regularIdealTitle)
+        }}>
+          Ideal for
+        </p>
+        <p style={{
+          ...styles.idealText,
+          ...(plan.isFeatured ? styles.featuredIdealText : styles.regularIdealText)
+        }}>
+          {plan.idealFor}
+        </p>
+      </div>
+
+      <InteractiveHoverButton 
+        onClick={handleButtonClick}
+        isFeatured={plan.isFeatured}
+      >
+        {plan.buttonText}
+      </InteractiveHoverButton>
+    </div>
+  );
+};
+
+const InteractiveHoverButton = ({ children, onClick, isFeatured }) => {
+  const [isButtonHovered, setIsButtonHovered] = useState(false);
+
+  return (
+    <button
+      style={{
+        ...styles.button,
+        ...(isFeatured ? styles.featuredButton : styles.regularButton),
+        position: "relative",
+        overflow: "hidden",
+      }}
+      onClick={onClick}
+      onMouseEnter={() => setIsButtonHovered(true)}
+      onMouseLeave={() => setIsButtonHovered(false)}
+    >
+      <div style={styles.buttonContent}>
+        <div style={{
+          ...styles.buttonDot,
+          ...(isFeatured ? styles.featuredButtonDot : styles.regularButtonDot),
+          transform: isButtonHovered ? "scale(80)" : "scale(1)",
+        }}></div>
+        <span style={{
+          ...styles.buttonText,
+          transform: isButtonHovered ? "translateX(50px)" : "translateX(0)",
+          opacity: isButtonHovered ? 0 : 1,
+        }}>
+          {children}
+        </span>
+      </div>
+      <div style={{
+        ...styles.buttonHoverContent,
+        ...(isFeatured ? styles.featuredButtonHoverText : styles.regularButtonHoverText),
+        transform: isButtonHovered ? "translateX(-20px)" : "translateX(50px)",
+        opacity: isButtonHovered ? 1 : 0,
+      }}>
+        <span>{children}</span>
+        <ArrowRight size={18} />
+      </div>
+    </button>
   );
 };
 
@@ -186,21 +286,70 @@ const styles = {
     display: "flex",
     justifyContent: "center",
   },
+  container: {
+    width: "100%",
+    maxWidth: "1200px",
+  },
   wrapper: {
     display: "flex",
     gap: "20px",
-    maxWidth: "1200px",
     width: "100%",
     justifyContent: "center",
     flexWrap: "nowrap",
     alignItems: "stretch",
+  },
+  carouselContainer: {
+    position: "relative",
+    width: "100%",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "20px",
+  },
+  carouselWrapper: {
+    width: "100%",
+    maxWidth: "500px",
+    overflow: "hidden",
+    position: "relative",
+  },
+  carouselTrack: {
+    display: "flex",
+    transition: "transform 0.4s ease-in-out",
+    width: "100%",
+  },
+  carouselSlide: {
+    minWidth: "100%",
+    display: "flex",
+    justifyContent: "center",
+    padding: "0 10px",
+    boxSizing: "border-box",
+  },
+  dotsContainer: {
+    display: "flex",
+    gap: "10px",
+    justifyContent: "center",
+    marginTop: "20px",
+  },
+  dot: {
+    width: "12px",
+    height: "12px",
+    borderRadius: "50%",
+    background: "#d1d5db",
+    border: "none",
+    cursor: "pointer",
+    transition: "all 0.3s ease",
+    padding: 0,
+  },
+  activeDot: {
+    background: "#009e69",
+    width: "32px",
+    borderRadius: "6px",
   },
   card: {
     borderRadius: "14px",
     padding: "25px 20px",
     width: "100%",
     maxWidth: "380px",
-    minWidth: "300px",
     boxShadow: "0 8px 20px rgba(0,0,0,0.08)",
     transition: "0.3s ease",
     display: "flex",
@@ -342,20 +491,65 @@ const styles = {
   button: {
     border: "none",
     padding: "14px",
-    borderRadius: "8px",
+    borderRadius: "9999px",
     fontSize: "0.95rem",
     fontWeight: "600",
     cursor: "pointer",
     transition: "all 0.3s ease",
     width: "100%",
+    position: "relative",
+    overflow: "hidden",
   },
   regularButton: {
-    background: "#009e69",
-    color: "#fff",
+    background: "#ffffff",
+    color: "#009e69",
+    border: "2px solid #009e69",
   },
   featuredButton: {
     background: "#ffffff",
     color: "#009e69",
+    border: "2px solid #ffffff",
+  },
+  buttonContent: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "8px",
+  },
+  buttonDot: {
+    height: "8px",
+    width: "8px",
+    borderRadius: "50%",
+    transition: "all 0.3s ease",
+  },
+  regularButtonDot: {
+    background: "#009e69",
+  },
+  featuredButtonDot: {
+    background: "#009e69",
+  },
+  buttonText: {
+    display: "inline-block",
+    transition: "all 0.3s ease",
+  },
+  buttonHoverContent: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    zIndex: 10,
+    display: "flex",
+    height: "100%",
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: "8px",
+    transition: "all 0.3s ease",
+  },
+  regularButtonHoverText: {
+    color: "#ffffff",
+  },
+  featuredButtonHoverText: {
+    color: "#ffffff",
   },
 };
 

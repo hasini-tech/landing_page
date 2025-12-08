@@ -101,6 +101,7 @@ const styles = {
     color: '#4b5563',
     transition: 'color 0.3s',
     cursor: 'pointer',
+    fontSize: '14px',
   },
   navLinkActive: {
     fontWeight: '600',
@@ -109,20 +110,22 @@ const styles = {
   navButton: {
     backgroundColor: '#0d9488',
     color: '#ffffff',
-    padding: '8px 24px',
+    padding: '8px 16px',
     borderRadius: '9999px',
     border: 'none',
     fontWeight: '600',
     cursor: 'pointer',
     transition: 'background-color 0.3s',
+    fontSize: '14px',
+    whiteSpace: 'nowrap',
   },
   
   // Hero Section Styles
   heroSection: {
-    paddingTop: '128px',
-    paddingBottom: '80px',
-    paddingLeft: '24px',
-    paddingRight: '24px',
+    paddingTop: '100px',
+    paddingBottom: '60px',
+    paddingLeft: '16px',
+    paddingRight: '16px',
   },
   heroContainer: {
     maxWidth: '1200px',
@@ -134,71 +137,72 @@ const styles = {
     gap: '48px',
     alignItems: 'center',
   },
-  heroGridMobile: {
-    gridTemplateColumns: '1fr',
-    gap: '48px',
-  },
   
   // Image Column Styles
   imageColumnWrapper: {
     position: 'relative',
+    marginBottom: '40px',
   },
   decorativeCircle1: {
     position: 'absolute',
-    top: '-24px',
-    left: '-24px',
-    width: '128px',
-    height: '128px',
+    top: '-16px',
+    left: '-16px',
+    width: '80px',
+    height: '80px',
     backgroundColor: '#b2dfdb',
     borderRadius: '50%',
     opacity: 0.3,
-    filter: 'blur(40px)',
+    filter: 'blur(20px)',
   },
   decorativeCircle2: {
     position: 'absolute',
-    bottom: '-24px',
-    right: '-24px',
-    width: '160px',
-    height: '160px',
+    bottom: '-16px',
+    right: '-16px',
+    width: '100px',
+    height: '100px',
     backgroundColor: '#c8e6c9',
     borderRadius: '50%',
     opacity: 0.3,
-    filter: 'blur(40px)',
+    filter: 'blur(20px)',
   },
   mainImageContainer: {
     position: 'relative',
     zIndex: 10,
-    borderRadius: '24px',
+    borderRadius: '20px',
     overflow: 'hidden',
-    boxShadow: '0 25px 50px rgba(0, 0, 0, 0.15)',
+    boxShadow: '0 15px 30px rgba(0, 0, 0, 0.1)',
+    width: '100%',
+    height: '450px', // Fixed height for desktop
   },
   mainImage: {
     width: '100%',
-    height: 'auto',
+    height: '100%',
+    objectFit: 'cover', // Ensures image covers container properly
     display: 'block',
   },
   floatingBadge1: {
     position: 'absolute',
-    bottom: '32px',
-    left: '-24px',
+    bottom: '16px',
+    left: '-12px',
     backgroundColor: '#ffffff',
-    borderRadius: '16px',
-    boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15)',
-    padding: '16px',
+    borderRadius: '12px',
+    boxShadow: '0 5px 15px rgba(0, 0, 0, 0.1)',
+    padding: '12px',
     zIndex: 20,
     display: 'flex',
     alignItems: 'center',
-    gap: '12px',
+    gap: '8px',
+    maxWidth: '200px',
   },
   badgeIcon: {
-    width: '48px',
-    height: '48px',
+    width: '36px',
+    height: '36px',
     backgroundColor: '#e0f2f1',
     borderRadius: '50%',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    fontSize: '20px',
+    fontSize: '16px',
     color: '#0d9488',
   },
   badgeText: {
@@ -208,30 +212,30 @@ const styles = {
   badgeTitle: {
     fontWeight: 'bold',
     color: '#1f2937',
-    fontSize: '14px',
+    fontSize: '12px',
   },
   badgeSubtitle: {
-    fontSize: '12px',
+    fontSize: '10px',
     color: '#6b7280',
   },
   floatingBadge2: {
     position: 'absolute',
-    top: '32px',
-    right: '-24px',
+    top: '16px',
+    right: '-12px',
     backgroundColor: '#ffffff',
-    borderRadius: '16px',
-    boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15)',
-    padding: '16px',
+    borderRadius: '12px',
+    boxShadow: '0 5px 15px rgba(0, 0, 0, 0.1)',
+    padding: '12px',
     zIndex: 20,
     textAlign: 'center',
   },
   badgeNumber: {
-    fontSize: '32px',
+    fontSize: '24px',
     fontWeight: 'bold',
     color: '#0d9488',
   },
   badgeLabel: {
-    fontSize: '12px',
+    fontSize: '10px',
     color: '#6b7280',
     fontWeight: '500',
   },
@@ -240,61 +244,56 @@ const styles = {
   textColumn: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '24px',
+    gap: '20px',
   },
   tagline: {
     display: 'inline-block',
     color: '#0d9488',
     fontWeight: '600',
-    fontSize: '14px',
+    fontSize: '12px',
     letterSpacing: '0.05em',
     textTransform: 'uppercase',
   },
   mainTitle: {
-    fontSize: '56px',
+    fontSize: '32px',
     fontWeight: 'bold',
     color: '#1f2937',
     lineHeight: '1.2',
     marginBottom: '8px',
   },
-  mainTitleMobile: {
-    fontSize: '40px',
-  },
   titleAccent: {
     display: 'block',
     color: '#0d9488',
-    marginTop: '8px',
+    marginTop: '4px',
+    fontSize: '28px',
   },
   titleUnderline: {
-    width: '80px',
-    height: '4px',
+    width: '60px',
+    height: '3px',
     background: 'linear-gradient(to right, #0d9488, #059669)',
     borderRadius: '9999px',
   },
   bioText: {
-    fontSize: '18px',
+    fontSize: '16px',
     color: '#4b5563',
-    lineHeight: '1.75',
+    lineHeight: '1.6',
   },
   
   // Key Points Grid
   keyPointsGrid: {
     display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
+    gridTemplateColumns: 'repeat(2, 1fr)',
     gap: '16px',
-    padding: '24px 0',
-  },
-  keyPointsGridMobile: {
-    gridTemplateColumns: '1fr',
+    padding: '20px 0',
   },
   keyPoint: {
     display: 'flex',
     alignItems: 'flex-start',
-    gap: '12px',
+    gap: '10px',
   },
   keyPointIcon: {
-    width: '32px',
-    height: '32px',
+    width: '28px',
+    height: '28px',
     backgroundColor: '#e0f2f1',
     borderRadius: '8px',
     display: 'flex',
@@ -302,7 +301,7 @@ const styles = {
     justifyContent: 'center',
     color: '#0d9488',
     flexShrink: 0,
-    fontSize: '14px',
+    fontSize: '12px',
   },
   keyPointText: {
     display: 'flex',
@@ -311,10 +310,10 @@ const styles = {
   keyPointTitle: {
     fontWeight: '600',
     color: '#1f2937',
-    fontSize: '16px',
+    fontSize: '14px',
   },
   keyPointDesc: {
-    fontSize: '14px',
+    fontSize: '12px',
     color: '#6b7280',
   },
   
@@ -322,40 +321,44 @@ const styles = {
   quoteBox: {
     background: 'linear-gradient(to right, #e0f2f1, #e8f5e9)',
     borderLeft: '4px solid #0d9488',
-    padding: '24px',
-    borderRadius: '0 16px 16px 0',
+    padding: '20px',
+    borderRadius: '0 12px 12px 0',
   },
   quoteText: {
     color: '#374151',
     fontStyle: 'italic',
-    fontSize: '18px',
-    lineHeight: '1.6',
+    fontSize: '16px',
+    lineHeight: '1.5',
   },
   
   // CTA Button
   ctaButton: {
     background: 'linear-gradient(to right, #0d9488, #059669)',
     color: '#ffffff',
-    padding: '16px 32px',
+    padding: '14px 24px',
     borderRadius: '9999px',
     border: 'none',
     fontWeight: '600',
-    fontSize: '18px',
+    fontSize: '16px',
     cursor: 'pointer',
     display: 'inline-flex',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: '8px',
-    boxShadow: '0 10px 25px rgba(13, 148, 136, 0.3)',
+    boxShadow: '0 8px 20px rgba(13, 148, 136, 0.3)',
     transition: 'all 0.3s ease',
+    width: '100%',
+    maxWidth: '400px',
+    margin: '0 auto',
   },
   ctaButtonHover: {
-    transform: 'translateY(-4px)',
-    boxShadow: '0 15px 35px rgba(13, 148, 136, 0.4)',
+    transform: 'translateY(-3px)',
+    boxShadow: '0 12px 25px rgba(13, 148, 136, 0.4)',
   },
   
   // Full Bio Section Styles
   fullBioSection: {
-    padding: '80px 24px',
+    padding: '60px 16px',
     backgroundColor: '#f9fafb',
   },
   fullBioContainer: {
@@ -364,56 +367,55 @@ const styles = {
   },
   fullBioGrid: {
     display: 'grid',
-    gridTemplateColumns: '2fr 1fr',
-    gap: '48px',
-    alignItems: 'flex-start',
-  },
-  fullBioGridMobile: {
     gridTemplateColumns: '1fr',
+    gap: '32px',
+    alignItems: 'flex-start',
   },
   fullBioContent: {
     backgroundColor: '#ffffff',
-    padding: '40px',
-    borderRadius: '24px',
-    boxShadow: '0 10px 30px rgba(0, 0, 0, 0.08)',
+    padding: '24px',
+    borderRadius: '20px',
+    boxShadow: '0 8px 25px rgba(0, 0, 0, 0.08)',
   },
   fullBioTitle: {
-    fontSize: '36px',
+    fontSize: '28px',
     fontWeight: 'bold',
     color: '#1f2937',
-    marginBottom: '24px',
+    marginBottom: '20px',
   },
   fullBioParagraph: {
-    fontSize: '18px',
+    fontSize: '16px',
     color: '#4b5563',
-    lineHeight: '1.8',
-    marginBottom: '24px',
+    lineHeight: '1.6',
+    marginBottom: '20px',
   },
   fullBioSidebar: {
     position: 'sticky',
-    top: '100px',
+    top: '80px',
   },
   sidebarImage: {
     width: '100%',
-    borderRadius: '24px',
-    boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15)',
-    marginBottom: '24px',
+    height: '300px',
+    borderRadius: '20px',
+    boxShadow: '0 8px 25px rgba(0, 0, 0, 0.15)',
+    marginBottom: '20px',
+    objectFit: 'cover',
   },
   credentialsBox: {
     background: 'linear-gradient(135deg, #e0f2f1 0%, #e8f5e9 100%)',
-    padding: '24px',
+    padding: '20px',
     borderRadius: '16px',
   },
   credentialsTitle: {
     fontWeight: 'bold',
     color: '#1f2937',
-    marginBottom: '16px',
+    marginBottom: '12px',
     fontSize: '18px',
   },
   credentialsList: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '12px',
+    gap: '10px',
   },
   credentialItem: {
     display: 'flex',
@@ -429,7 +431,7 @@ const styles = {
   
   // Specializations Section
   specializationsSection: {
-    padding: '80px 24px',
+    padding: '60px 16px',
     backgroundColor: '#ffffff',
   },
   specializationsContainer: {
@@ -438,48 +440,151 @@ const styles = {
   },
   sectionHeader: {
     textAlign: 'center',
-    marginBottom: '64px',
+    marginBottom: '40px',
   },
   sectionTitle: {
-    fontSize: '40px',
+    fontSize: '28px',
     fontWeight: 'bold',
     color: '#1f2937',
-    marginBottom: '16px',
+    marginBottom: '12px',
   },
   specializationsGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(3, 1fr)',
-    gap: '32px',
-  },
-  specializationsGridMobile: {
-    gridTemplateColumns: '1fr',
+    gridTemplateColumns: 'repeat(1, 1fr)',
+    gap: '24px',
   },
   specializationCard: {
     background: 'linear-gradient(135deg, #e0f2f1 0%, #ffffff 100%)',
-    padding: '24px',
+    padding: '20px',
     borderRadius: '16px',
     boxShadow: '0 4px 15px rgba(0, 0, 0, 0.08)',
     transition: 'all 0.3s ease',
   },
   specializationCardHover: {
-    transform: 'translateY(-8px)',
-    boxShadow: '0 15px 35px rgba(0, 0, 0, 0.12)',
+    transform: 'translateY(-5px)',
+    boxShadow: '0 10px 25px rgba(0, 0, 0, 0.12)',
   },
   cardIcon: {
-    fontSize: '28px',
-    marginBottom: '16px',
+    fontSize: '24px',
+    marginBottom: '12px',
     color: '#0d9488',
   },
   cardTitle: {
-    fontSize: '20px',
+    fontSize: '18px',
     fontWeight: 'bold',
     color: '#1f2937',
     marginBottom: '8px',
   },
   cardDesc: {
     color: '#6b7280',
-    fontSize: '15px',
-    lineHeight: '1.6',
+    fontSize: '14px',
+    lineHeight: '1.5',
+  },
+};
+
+// Mobile-specific styles
+const mobileStyles = {
+  navContainer: {
+    padding: '12px 16px',
+  },
+  logoText: {
+    fontSize: '18px',
+  },
+  heroSection: {
+    paddingTop: '80px',
+    paddingBottom: '40px',
+  },
+  heroGrid: {
+    gridTemplateColumns: '1fr',
+    gap: '32px',
+  },
+  mainTitle: {
+    fontSize: '28px',
+  },
+  titleAccent: {
+    fontSize: '24px',
+  },
+  // FIX FOR MOBILE IMAGE
+  mainImageContainer: {
+    height: '350px', // Proper height for mobile
+  },
+  floatingBadge1: {
+    bottom: '10px',
+    left: '10px',
+    padding: '10px',
+    maxWidth: '180px',
+    right: 'auto',
+  },
+  floatingBadge2: {
+    top: '10px',
+    right: '10px',
+    padding: '10px',
+    left: 'auto',
+  },
+  badgeIcon: {
+    width: '32px',
+    height: '32px',
+  },
+  badgeTitle: {
+    fontSize: '11px',
+  },
+  badgeNumber: {
+    fontSize: '20px',
+  },
+  keyPointsGrid: {
+    gridTemplateColumns: '1fr',
+    gap: '12px',
+  },
+  fullBioTitle: {
+    fontSize: '24px',
+  },
+  specializationsGrid: {
+    gap: '16px',
+  },
+  sectionTitle: {
+    fontSize: '24px',
+  },
+  // Fix sidebar image for mobile
+  sidebarImage: {
+    height: '250px',
+  },
+};
+
+// Tablet-specific styles
+const tabletStyles = {
+  heroGrid: {
+    gridTemplateColumns: '1fr 1fr',
+    gap: '32px',
+  },
+  mainImageContainer: {
+    height: '400px',
+  },
+  specializationsGrid: {
+    gridTemplateColumns: 'repeat(2, 1fr)',
+  },
+  keyPointsGrid: {
+    gridTemplateColumns: 'repeat(2, 1fr)',
+  },
+  fullBioGrid: {
+    gridTemplateColumns: '1fr',
+  },
+};
+
+// Desktop-specific styles
+const desktopStyles = {
+  heroGrid: {
+    gridTemplateColumns: '1fr 1fr',
+  },
+  specializationsGrid: {
+    gridTemplateColumns: 'repeat(3, 1fr)',
+  },
+  fullBioGrid: {
+    gridTemplateColumns: '2fr 1fr',
+  },
+  ctaButton: {
+    width: 'auto',
+    maxWidth: 'none',
+    margin: '0',
   },
 };
 
@@ -497,14 +602,43 @@ const specializations = [
 const AboutUs = ({ onOpenEnquiryForm }) => {
   const [isButtonHovered, setIsButtonHovered] = useState(false);
   const [hoveredCard, setHoveredCard] = useState(null);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+  const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
   const [showFullBio, setShowFullBio] = useState(false);
 
   useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
+    const handleResize = () => setWindowWidth(window.innerWidth);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  const isMobile = windowWidth <= 768;
+  const isTablet = windowWidth > 768 && windowWidth <= 1024;
+  
+  // Combine base styles with responsive styles
+  const getResponsiveStyles = () => {
+    let responsiveStyles = { ...styles };
+    
+    if (isMobile) {
+      // Apply mobile styles
+      Object.keys(mobileStyles).forEach(key => {
+        responsiveStyles[key] = { ...responsiveStyles[key], ...mobileStyles[key] };
+      });
+    } else if (isTablet) {
+      // Apply tablet styles
+      Object.keys(tabletStyles).forEach(key => {
+        responsiveStyles[key] = { ...responsiveStyles[key], ...tabletStyles[key] };
+      });
+    } else {
+      // Apply desktop styles
+      Object.keys(desktopStyles).forEach(key => {
+        responsiveStyles[key] = { ...responsiveStyles[key], ...desktopStyles[key] };
+      });
+    }
+    
+    return responsiveStyles;
+  };
+
+  const responsiveStyles = getResponsiveStyles();
 
   const handleLearnMore = () => {
     setShowFullBio(true);
@@ -518,29 +652,29 @@ const AboutUs = ({ onOpenEnquiryForm }) => {
 
   const renderParagraphs = (text) => {
     return text.split('\n\n').map((paragraph, index) => (
-      <p key={index} style={styles.fullBioParagraph}>{paragraph.trim()}</p>
+      <p key={index} style={responsiveStyles.fullBioParagraph}>{paragraph.trim()}</p>
     ));
   };
 
   return (
-    <div style={styles.pageContainer}>
+    <div style={responsiveStyles.pageContainer}>
       {/* Navigation */}
-      <nav style={styles.nav}>
-        <div style={styles.navContainer}>
-          <div style={styles.logoContainer}>
-            <div style={styles.logoCircle}>K</div>
-            <span style={styles.logoText}>Karps Wellness</span>
+      <nav style={responsiveStyles.nav}>
+        <div style={responsiveStyles.navContainer}>
+          <div style={responsiveStyles.logoContainer}>
+            <div style={responsiveStyles.logoCircle}>K</div>
+            <span style={responsiveStyles.logoText}>Karps Wellness</span>
           </div>
           {!isMobile && (
-            <div style={styles.navLinks}>
-              <a href="/" style={styles.navLink}>Home</a>
-              <a href="#services" style={styles.navLink}>Services</a>
-              <a href="#about" style={{...styles.navLink, ...styles.navLinkActive}}>About</a>
-              <a href="/contact" style={styles.navLink}>Contact</a>
+            <div style={responsiveStyles.navLinks}>
+              <a href="/" style={responsiveStyles.navLink}>Home</a>
+              <a href="#services" style={responsiveStyles.navLink}>Services</a>
+              <a href="#about" style={{...responsiveStyles.navLink, ...responsiveStyles.navLinkActive}}>About</a>
+              <a href="/contact" style={responsiveStyles.navLink}>Contact</a>
             </div>
           )}
           <button 
-            style={styles.navButton}
+            style={responsiveStyles.navButton}
             onClick={onOpenEnquiryForm}
           >
             Book Now
@@ -549,97 +683,103 @@ const AboutUs = ({ onOpenEnquiryForm }) => {
       </nav>
 
       {/* Hero Section */}
-      <section style={styles.heroSection}>
-        <div style={styles.heroContainer}>
-          <div style={{...styles.heroGrid, ...(isMobile ? styles.heroGridMobile : {})}}>
+      <section style={responsiveStyles.heroSection}>
+        <div style={responsiveStyles.heroContainer}>
+          <div style={responsiveStyles.heroGrid}>
             
-            {/* Image Column */}
-            <div style={{...styles.imageColumnWrapper, order: isMobile ? 1 : 2}}>
-              <div style={styles.decorativeCircle1}></div>
-              <div style={styles.decorativeCircle2}></div>
-              
-              <div style={styles.mainImageContainer}>
-                <img 
-                  src={profileImage} 
-                  alt="Dietitian Karpagam" 
-                  style={styles.mainImage}
-                />
-              </div>
-
-              {/* Floating Badges */}
-              <div style={styles.floatingBadge1}>
-                <div style={styles.badgeIcon}>
-                  <FaGraduationCap />
+            {/* Image Column - Moved to top for mobile */}
+            {isMobile && (
+              <div style={responsiveStyles.imageColumnWrapper}>
+                <div style={responsiveStyles.decorativeCircle1}></div>
+                <div style={responsiveStyles.decorativeCircle2}></div>
+                
+                <div style={responsiveStyles.mainImageContainer}>
+                  <img 
+                    src={profileImage} 
+                    alt="Dietitian Karpagam" 
+                    style={responsiveStyles.mainImage}
+                    onError={(e) => {
+                      console.error('Image failed to load');
+                      e.target.style.backgroundColor = '#e0f2f1';
+                    }}
+                  />
                 </div>
-                <div style={styles.badgeText}>
-                  <div style={styles.badgeTitle}>M.Sc Clinical Nutrition</div>
-                  <div style={styles.badgeSubtitle}>SRIHER</div>
+
+                {/* Floating Badges */}
+                <div style={responsiveStyles.floatingBadge1}>
+                  <div style={responsiveStyles.badgeIcon}>
+                    <FaGraduationCap />
+                  </div>
+                  <div style={responsiveStyles.badgeText}>
+                    <div style={responsiveStyles.badgeTitle}>M.Sc Clinical Nutrition</div>
+                    <div style={responsiveStyles.badgeSubtitle}>SRIHER</div>
+                  </div>
+                </div>
+
+                <div style={responsiveStyles.floatingBadge2}>
+                  <div style={responsiveStyles.badgeNumber}>6+</div>
+                  <div style={responsiveStyles.badgeLabel}>Years Experience</div>
                 </div>
               </div>
-
-              <div style={styles.floatingBadge2}>
-                <div style={styles.badgeNumber}>6+</div>
-                <div style={styles.badgeLabel}>Years Experience</div>
-              </div>
-            </div>
+            )}
 
             {/* Text Column */}
-            <div style={{...styles.textColumn, order: isMobile ? 2 : 1}}>
-              <span style={styles.tagline}>Professional Nutrition Expert</span>
+            <div style={responsiveStyles.textColumn}>
+              <span style={responsiveStyles.tagline}>Professional Nutrition Expert</span>
               
               <div>
-                <h1 style={{...styles.mainTitle, ...(isMobile ? styles.mainTitleMobile : {})}}>
+                <h1 style={responsiveStyles.mainTitle}>
                   About
-                  <span style={styles.titleAccent}>Dietitian Karpagam</span>
+                  <span style={responsiveStyles.titleAccent}>Dietitian Karpagam</span>
                 </h1>
-                <div style={styles.titleUnderline}></div>
+                <div style={responsiveStyles.titleUnderline}></div>
               </div>
 
-              <p style={styles.bioText}>{shortBio.trim()}</p>
+              <p style={responsiveStyles.bioText}>{shortBio.trim()}</p>
 
               {/* Key Points */}
-              <div style={{...styles.keyPointsGrid, ...(isMobile ? styles.keyPointsGridMobile : {})}}>
-                <div style={styles.keyPoint}>
-                  <div style={styles.keyPointIcon}>
+              <div style={responsiveStyles.keyPointsGrid}>
+                <div style={responsiveStyles.keyPoint}>
+                  <div style={responsiveStyles.keyPointIcon}>
                     <FaCheck />
                   </div>
-                  <div style={styles.keyPointText}>
-                    <div style={styles.keyPointTitle}>Science-Based</div>
-                    <div style={styles.keyPointDesc}>Evidence-backed nutrition</div>
+                  <div style={responsiveStyles.keyPointText}>
+                    <div style={responsiveStyles.keyPointTitle}>Science-Based</div>
+                    <div style={responsiveStyles.keyPointDesc}>Evidence-backed nutrition</div>
                   </div>
                 </div>
-                <div style={styles.keyPoint}>
-                  <div style={styles.keyPointIcon}>
+                <div style={responsiveStyles.keyPoint}>
+                  <div style={responsiveStyles.keyPointIcon}>
                     <FaCheck />
                   </div>
-                  <div style={styles.keyPointText}>
-                    <div style={styles.keyPointTitle}>Personalized Plans</div>
-                    <div style={styles.keyPointDesc}>Tailored to your needs</div>
+                  <div style={responsiveStyles.keyPointText}>
+                    <div style={responsiveStyles.keyPointTitle}>Personalized Plans</div>
+                    <div style={responsiveStyles.keyPointDesc}>Tailored to your needs</div>
                   </div>
                 </div>
-                <div style={styles.keyPoint}>
-                  <div style={styles.keyPointIcon}>
+                <div style={responsiveStyles.keyPoint}>
+                  <div style={responsiveStyles.keyPointIcon}>
                     <FaCheck />
                   </div>
-                  <div style={styles.keyPointText}>
-                    <div style={styles.keyPointTitle}>Sustainable Results</div>
-                    <div style={styles.keyPointDesc}>Long-term wellness</div>
+                  <div style={responsiveStyles.keyPointText}>
+                    <div style={responsiveStyles.keyPointTitle}>Sustainable Results</div>
+                    <div style={responsiveStyles.keyPointDesc}>Long-term wellness</div>
                   </div>
                 </div>
-                <div style={styles.keyPoint}>
-                  <div style={styles.keyPointIcon}>
+                <div style={responsiveStyles.keyPoint}>
+                  <div style={responsiveStyles.keyPointIcon}>
                     <FaCheck />
                   </div>
-                  <div style={styles.keyPointText}>
-                    <div style={styles.keyPointTitle}>Clinical Expertise</div>
-                    <div style={styles.keyPointDesc}>Apollo Hospitals trained</div>
+                  <div style={responsiveStyles.keyPointText}>
+                    <div style={responsiveStyles.keyPointTitle}>Clinical Expertise</div>
+                    <div style={responsiveStyles.keyPointDesc}>Apollo Hospitals trained</div>
                   </div>
                 </div>
               </div>
 
               {/* Quote */}
-              <div style={styles.quoteBox}>
-                <p style={styles.quoteText}>
+              <div style={responsiveStyles.quoteBox}>
+                <p style={responsiveStyles.quoteText}>
                   "Wellness doesn't begin in the lab or gym — it begins on your plate."
                 </p>
               </div>
@@ -647,8 +787,8 @@ const AboutUs = ({ onOpenEnquiryForm }) => {
               {/* CTA Button */}
               <button
                 style={{
-                  ...styles.ctaButton,
-                  ...(isButtonHovered ? styles.ctaButtonHover : {})
+                  ...responsiveStyles.ctaButton,
+                  ...(isButtonHovered ? responsiveStyles.ctaButtonHover : {})
                 }}
                 onClick={handleLearnMore}
                 onMouseEnter={() => setIsButtonHovered(true)}
@@ -658,44 +798,84 @@ const AboutUs = ({ onOpenEnquiryForm }) => {
                 <FaArrowRight style={{ marginLeft: '8px' }} />
               </button>
             </div>
+
+            {/* Image Column - Desktop/Tablet (shown after text column for mobile) */}
+            {!isMobile && (
+              <div style={responsiveStyles.imageColumnWrapper}>
+                <div style={responsiveStyles.decorativeCircle1}></div>
+                <div style={responsiveStyles.decorativeCircle2}></div>
+                
+                <div style={responsiveStyles.mainImageContainer}>
+                  <img 
+                    src={profileImage} 
+                    alt="Dietitian Karpagam" 
+                    style={responsiveStyles.mainImage}
+                    onError={(e) => {
+                      console.error('Image failed to load');
+                      e.target.style.backgroundColor = '#e0f2f1';
+                    }}
+                  />
+                </div>
+
+                {/* Floating Badges */}
+                <div style={responsiveStyles.floatingBadge1}>
+                  <div style={responsiveStyles.badgeIcon}>
+                    <FaGraduationCap />
+                  </div>
+                  <div style={responsiveStyles.badgeText}>
+                    <div style={responsiveStyles.badgeTitle}>M.Sc Clinical Nutrition</div>
+                    <div style={responsiveStyles.badgeSubtitle}>SRIHER</div>
+                  </div>
+                </div>
+
+                <div style={responsiveStyles.floatingBadge2}>
+                  <div style={responsiveStyles.badgeNumber}>6+</div>
+                  <div style={responsiveStyles.badgeLabel}>Years Experience</div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* Full Bio Section - Shows when button is clicked */}
       {showFullBio && (
-        <section id="full-bio" style={styles.fullBioSection}>
-          <div style={styles.fullBioContainer}>
-            <div style={{...styles.fullBioGrid, ...(isMobile ? styles.fullBioGridMobile : {})}}>
-              <div style={styles.fullBioContent}>
-                <h2 style={styles.fullBioTitle}>My Complete Journey</h2>
+        <section id="full-bio" style={responsiveStyles.fullBioSection}>
+          <div style={responsiveStyles.fullBioContainer}>
+            <div style={responsiveStyles.fullBioGrid}>
+              <div style={responsiveStyles.fullBioContent}>
+                <h2 style={responsiveStyles.fullBioTitle}>My Complete Journey</h2>
                 {renderParagraphs(longBio)}
               </div>
               
               {!isMobile && (
-                <div style={styles.fullBioSidebar}>
+                <div style={responsiveStyles.fullBioSidebar}>
                   <img 
                     src={profileImage}
                     alt="Dietitian Karpagam"
-                    style={styles.sidebarImage}
+                    style={responsiveStyles.sidebarImage}
+                    onError={(e) => {
+                      console.error('Image failed to load');
+                      e.target.style.backgroundColor = '#e0f2f1';
+                    }}
                   />
-                  <div style={styles.credentialsBox}>
-                    <h3 style={styles.credentialsTitle}>Credentials</h3>
-                    <div style={styles.credentialsList}>
-                      <div style={styles.credentialItem}>
-                        <span style={styles.credentialBullet}>•</span>
+                  <div style={responsiveStyles.credentialsBox}>
+                    <h3 style={responsiveStyles.credentialsTitle}>Credentials</h3>
+                    <div style={responsiveStyles.credentialsList}>
+                      <div style={responsiveStyles.credentialItem}>
+                        <span style={responsiveStyles.credentialBullet}>•</span>
                         <span>M.Sc. Clinical Nutrition (SRIHER)</span>
                       </div>
-                      <div style={styles.credentialItem}>
-                        <span style={styles.credentialBullet}>•</span>
+                      <div style={responsiveStyles.credentialItem}>
+                        <span style={responsiveStyles.credentialBullet}>•</span>
                         <span>Apollo Hospitals Experience</span>
                       </div>
-                      <div style={styles.credentialItem}>
-                        <span style={styles.credentialBullet}>•</span>
+                      <div style={responsiveStyles.credentialItem}>
+                        <span style={responsiveStyles.credentialBullet}>•</span>
                         <span>6+ Years Clinical Practice</span>
                       </div>
-                      <div style={styles.credentialItem}>
-                        <span style={styles.credentialBullet}>•</span>
+                      <div style={responsiveStyles.credentialItem}>
+                        <span style={responsiveStyles.credentialBullet}>•</span>
                         <span>Hundreds of Success Stories</span>
                       </div>
                     </div>
@@ -708,31 +888,31 @@ const AboutUs = ({ onOpenEnquiryForm }) => {
       )}
 
       {/* Specializations Section */}
-      <section id="specializations" style={styles.specializationsSection}>
-        <div style={styles.specializationsContainer}>
-          <div style={styles.sectionHeader}>
-            <h2 style={styles.sectionTitle}>Areas of Expertise</h2>
-            <div style={{...styles.titleUnderline, margin: '0 auto'}}></div>
+      <section id="specializations" style={responsiveStyles.specializationsSection}>
+        <div style={responsiveStyles.specializationsContainer}>
+          <div style={responsiveStyles.sectionHeader}>
+            <h2 style={responsiveStyles.sectionTitle}>Areas of Expertise</h2>
+            <div style={{...responsiveStyles.titleUnderline, margin: '0 auto'}}></div>
           </div>
           
-          <div style={{...styles.specializationsGrid, ...(isMobile ? styles.specializationsGridMobile : {})}}>
+          <div style={responsiveStyles.specializationsGrid}>
             {specializations.map((item, idx) => {
               const IconComponent = item.icon;
               return (
                 <div
                   key={idx}
                   style={{
-                    ...styles.specializationCard,
-                    ...(hoveredCard === idx ? styles.specializationCardHover : {})
+                    ...responsiveStyles.specializationCard,
+                    ...(hoveredCard === idx ? responsiveStyles.specializationCardHover : {})
                   }}
                   onMouseEnter={() => setHoveredCard(idx)}
                   onMouseLeave={() => setHoveredCard(null)}
                 >
-                  <div style={styles.cardIcon}>
+                  <div style={responsiveStyles.cardIcon}>
                     <IconComponent />
                   </div>
-                  <h3 style={styles.cardTitle}>{item.title}</h3>
-                  <p style={styles.cardDesc}>{item.desc}</p>
+                  <h3 style={responsiveStyles.cardTitle}>{item.title}</h3>
+                  <p style={responsiveStyles.cardDesc}>{item.desc}</p>
                 </div>
               );
             })}
@@ -742,7 +922,5 @@ const AboutUs = ({ onOpenEnquiryForm }) => {
     </div>
   );
 };
-
-
 
 export default AboutUs;

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Instagram, Play, Heart, Loader2, AlertCircle, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Instagram, Play, Loader2, AlertCircle, ArrowRight } from 'lucide-react';
 
 const ReviewsSection = () => {
   const [instagramPosts, setInstagramPosts] = useState([]);
@@ -8,24 +8,36 @@ const ReviewsSection = () => {
   const [debugInfo, setDebugInfo] = useState(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [isMobile, setIsMobile] = useState(false);
 
   const INSTAGRAM_USER_ID = "17841462114272706";
   const ACCESS_TOKEN ="EAApZAXWFzsXgBQO3JCw9ogoMpDuRQqfOLZB2ZAjuc1ocKZBXZB4TEsZAa9Ay1uStu7H0e6OBq6g6jYWBFN0uaq9vZBOneEAas3ZCOvpS0wV9MJV7RDVFOr2r1t3CO3CX4jsbrENmB4clZBYwfHBY5wlDlBexJUzZBrT9MvDGCNGMwaevDX0rZBFicDZBuz8pDVmq5ZCZAVOAZDZD";
 
   useEffect(() => {
+    const checkWidth = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+    
+    checkWidth();
+    window.addEventListener('resize', checkWidth);
+    
+    return () => window.removeEventListener('resize', checkWidth);
+  }, []);
+
+  useEffect(() => {
     fetchInstagramPosts();
   }, []);
 
-  // Auto-scroll carousel
   useEffect(() => {
     if (!isAutoPlaying || instagramPosts.length === 0) return;
     
+    const slidesCount = isMobile ? instagramPosts.length : Math.ceil(instagramPosts.length / 3);
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % Math.ceil(instagramPosts.length / 3));
+      setCurrentSlide((prev) => (prev + 1) % slidesCount);
     }, 4000);
     
     return () => clearInterval(interval);
-  }, [isAutoPlaying, instagramPosts.length]);
+  }, [isAutoPlaying, instagramPosts.length, isMobile]);
 
   const fetchInstagramPosts = async () => {
     try {
@@ -99,25 +111,6 @@ const ReviewsSection = () => {
     fetchInstagramPosts();
   };
 
-  const formatDate = (dateString) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { 
-      month: 'short', 
-      day: 'numeric', 
-      year: 'numeric' 
-    });
-  };
-
-  const nextSlide = () => {
-    setIsAutoPlaying(false);
-    setCurrentSlide((prev) => (prev + 1) % Math.ceil(instagramPosts.length / 3));
-  };
-
-  const prevSlide = () => {
-    setIsAutoPlaying(false);
-    setCurrentSlide((prev) => (prev - 1 + Math.ceil(instagramPosts.length / 3)) % Math.ceil(instagramPosts.length / 3));
-  };
-
   const goToSlide = (index) => {
     setIsAutoPlaying(false);
     setCurrentSlide(index);
@@ -140,9 +133,11 @@ const ReviewsSection = () => {
     );
   }
 
+  const totalSlides = isMobile ? instagramPosts.length : Math.ceil(instagramPosts.length / 3);
+
   return (
     <section style={{ 
-      padding: '60px 20px', 
+      padding: isMobile ? '40px 20px' : '60px 20px',
       background: '#ffffff',
       position: 'relative',
       overflow: 'hidden'
@@ -169,11 +164,17 @@ const ReviewsSection = () => {
         filter: 'blur(80px)'
       }} />
 
-      <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
+      <div style={{ 
+        maxWidth: '1200px', 
+        margin: '0 auto', 
+        position: 'relative', 
+        zIndex: 1,
+        padding: isMobile ? '0' : '0 20px'
+      }}>
         {/* Header */}
         <div style={{ 
           textAlign: 'center',
-          marginBottom: '50px'
+          marginBottom: isMobile ? '30px' : '50px'
         }}>
           <div style={{
             display: 'inline-flex',
@@ -191,7 +192,7 @@ const ReviewsSection = () => {
           </div>
           
           <h2 style={{ 
-            fontSize: '42px', 
+            fontSize: isMobile ? '28px' : '42px',
             fontWeight: '700', 
             color: '#1e293b',
             margin: '0 0 15px 0'
@@ -201,11 +202,12 @@ const ReviewsSection = () => {
           
           <p style={{
             color: '#64748b',
-            fontSize: '18px',
+            fontSize: isMobile ? '16px' : '18px',
             maxWidth: '600px',
-            margin: '0 auto'
+            margin: '0 auto',
+            padding: isMobile ? '0 10px' : '0'
           }}>
-           Science-backed guidance and real-life nutrition content curated from our Instagram feed.
+            Science-backed guidance and real-life nutrition content curated from our Instagram feed.
           </p>
         </div>
 
@@ -213,37 +215,17 @@ const ReviewsSection = () => {
           <div style={{ 
             background: '#fff', 
             borderRadius: '12px',
-            padding: '24px',
+            padding: isMobile ? '16px' : '24px',
             marginBottom: '40px',
             boxShadow: '0 10px 40px rgba(0,0,0,0.1)'
           }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
               <AlertCircle color="#dc2626" />
               <div>
-                <h3 style={{ color: '#dc2626', margin: '0 0 8px 0' }}>
+                <h3 style={{ color: '#dc2626', margin: '0 0 8px 0', fontSize: isMobile ? '16px' : '18px' }}>
                   Could not load Instagram posts
                 </h3>
-                <p style={{ color: '#57534e', marginBottom: '12px' }}>{error}</p>
-                
-                <div style={{ 
-                  background: '#f8fafc', 
-                  padding: '12px', 
-                  borderRadius: '6px',
-                  fontSize: '12px',
-                  fontFamily: 'monospace',
-                  marginBottom: '12px'
-                }}>
-                  User ID: {INSTAGRAM_USER_ID}<br/>
-                  Token: {ACCESS_TOKEN ? '✓ Present' : '✗ Missing'}
-                </div>
-                
-                <p style={{ fontSize: '14px', color: '#57534e' }}>
-                  <strong>Solution steps:</strong><br/>
-                  1. Check if the Instagram account is a Business/Creator account<br/>
-                  2. Verify the access token is valid and not expired<br/>
-                  3. Make sure the token has instagram_basic and pages_show_list permissions<br/>
-                  4. Ensure your Facebook App is in Live mode (or you're added as a tester)
-                </p>
+                <p style={{ color: '#57534e', marginBottom: '12px', fontSize: isMobile ? '14px' : '16px' }}>{error}</p>
               </div>
             </div>
           </div>
@@ -254,33 +236,9 @@ const ReviewsSection = () => {
             textAlign: 'center',
             marginBottom: '30px'
           }}>
-            <button
-              onClick={refreshPosts}
-              style={{
-                padding: '10px 24px',
-                background: '#00ba76',
-                color: 'white',
-                border: 'none',
-                borderRadius: '30px',
-                cursor: 'pointer',
-                fontSize: '14px',
-                fontWeight: '600',
-                boxShadow: '0 4px 12px rgba(0, 186, 118, 0.3)',
-                transition: 'all 0.3s'
-              }}
-              onMouseEnter={(e) => {
-                e.target.style.transform = 'translateY(-2px)';
-                e.target.style.boxShadow = '0 6px 16px rgba(0, 186, 118, 0.4)';
-                e.target.style.background = '#00a569';
-              }}
-              onMouseLeave={(e) => {
-                e.target.style.transform = 'translateY(0)';
-                e.target.style.boxShadow = '0 4px 12px rgba(0, 186, 118, 0.3)';
-                e.target.style.background = '#00ba76';
-              }}
-            >
-              ↻ Refresh Posts
-            </button>
+            <InteractiveHoverButton onClick={refreshPosts}>
+              Refresh Posts
+            </InteractiveHoverButton>
           </div>
         )}
 
@@ -289,7 +247,7 @@ const ReviewsSection = () => {
             {/* Carousel Container */}
             <div style={{
               overflow: 'hidden',
-              borderRadius: '20px',
+              borderRadius: isMobile ? '12px' : '20px',
               position: 'relative'
             }}>
               <div style={{
@@ -297,50 +255,35 @@ const ReviewsSection = () => {
                 transition: 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
                 transform: `translateX(-${currentSlide * 100}%)`
               }}>
-                {Array.from({ length: Math.ceil(instagramPosts.length / 3) }).map((_, slideIndex) => (
-                  <div
-                    key={slideIndex}
-                    style={{
-                      minWidth: '100%',
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(3, 1fr)',
-                      gap: '24px',
-                      padding: '10px'
-                    }}
-                  >
-                    {instagramPosts.slice(slideIndex * 3, slideIndex * 3 + 3).map((post, postIndex) => (
+                {isMobile ? (
+                  // Mobile: One post per slide
+                  instagramPosts.map((post) => (
+                    <div
+                      key={post.id}
+                      style={{
+                        minWidth: '100%',
+                        padding: '0 10px',
+                        boxSizing: 'border-box'
+                      }}
+                    >
                       <a
-                        key={post.id}
                         href={post.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{
                           display: 'block',
-                          background: 'white',
-                          borderRadius: '16px',
-                          overflow: 'hidden',
                           textDecoration: 'none',
-                          color: '#1e293b',
-                          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15)',
-                          transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-                          position: 'relative',
-                          animation: `fadeInUp 0.6s ease-out ${postIndex * 0.1}s both`
-                        }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.transform = 'translateY(-12px) scale(1.02)';
-                          e.currentTarget.style.boxShadow = '0 20px 50px rgba(0, 0, 0, 0.25)';
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                          e.currentTarget.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.15)';
+                          color: '#1e293b'
                         }}
                       >
-                        {/* Thumbnail/Preview */}
+                        {/* Full-screen video/image */}
                         <div style={{ 
-                          position: 'relative', 
-                          height: '250px',
+                          position: 'relative',
+                          width: '100%',
+                          height: '500px',
                           backgroundColor: post.type === 'reel' ? '#000' : '#f8fafc',
-                          overflow: 'hidden'
+                          overflow: 'hidden',
+                          borderRadius: '12px'
                         }}>
                           {post.thumbnailUrl ? (
                             <img 
@@ -349,11 +292,8 @@ const ReviewsSection = () => {
                               style={{
                                 width: '100%',
                                 height: '100%',
-                                objectFit: 'cover',
-                                transition: 'transform 0.6s ease'
+                                objectFit: 'cover'
                               }}
-                              onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.1) rotate(2deg)'}
-                              onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1) rotate(0deg)'}
                             />
                           ) : (
                             <div style={{
@@ -395,8 +335,7 @@ const ReviewsSection = () => {
                               alignItems: 'center',
                               justifyContent: 'center',
                               backdropFilter: 'blur(8px)',
-                              boxShadow: '0 8px 20px rgba(228, 64, 95, 0.4)',
-                              transition: 'transform 0.3s'
+                              boxShadow: '0 8px 20px rgba(228, 64, 95, 0.4)'
                             }}>
                               <Play size={28} color="white" fill="white" style={{ marginLeft: '4px' }} />
                             </div>
@@ -422,173 +361,155 @@ const ReviewsSection = () => {
                             {post.type === 'reel' ? '▶ REEL' : '● POST'}
                           </div>
                         </div>
-                        
-                        {/* Content */}
-                        <div style={{ padding: '24px' }}>
-                          <div style={{ 
-                            display: 'flex', 
-                            alignItems: 'flex-start', 
-                            gap: '10px',
-                            marginBottom: '12px'
-                          }}>
-                            <div style={{
-                              background: 'linear-gradient(135deg, #667eea, #764ba2)',
-                              borderRadius: '8px',
-                              padding: '8px',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center'
-                            }}>
-                              {post.type === 'reel' ? (
-                                <Play size={16} color="white" />
-                              ) : (
-                                <Heart size={16} color="white" />
-                              )}
-                            </div>
-                            <h3 style={{ 
-                              margin: 0, 
-                              fontSize: '16px', 
-                              fontWeight: '700',
-                              lineHeight: '1.4',
-                              flex: 1,
-                              color: '#1e293b'
-                            }}>
-                              {post.title}
-                            </h3>
-                          </div>
-                          
-                          {post.caption && (
-                            <p style={{
-                              fontSize: '14px',
-                              color: '#64748b',
-                              margin: '0 0 16px 0',
-                              lineHeight: '1.6',
-                              display: '-webkit-box',
-                              WebkitLineClamp: 2,
-                              WebkitBoxOrient: 'vertical',
-                              overflow: 'hidden'
-                            }}>
-                              {post.caption}
-                            </p>
-                          )}
-                          
-                          <div style={{ 
-                            display: 'flex', 
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            paddingTop: '16px',
-                            borderTop: '1px solid #e2e8f0'
-                          }}>
-                            <span style={{ 
-                              fontSize: '12px', 
-                              color: '#94a3b8',
-                              fontWeight: '500'
-                            }}>
-                              {formatDate(post.timestamp)}
-                            </span>
-                            
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                              {post.likes > 0 && (
-                                <span style={{ 
-                                  fontSize: '13px', 
-                                  color: '#E4405F', 
-                                  display: 'flex', 
-                                  alignItems: 'center', 
-                                  gap: '4px',
-                                  fontWeight: '600'
-                                }}>
-                                  ❤️ {post.likes}
-                                </span>
-                              )}
-                              <ExternalLink size={16} color="#00ba76" />
-                            </div>
-                          </div>
-                        </div>
                       </a>
-                    ))}
-                  </div>
-                ))}
+                    </div>
+                  ))
+                ) : (
+                  // Desktop: Three posts per slide
+                  Array.from({ length: Math.ceil(instagramPosts.length / 3) }).map((_, slideIndex) => (
+                    <div
+                      key={slideIndex}
+                      style={{
+                        minWidth: '100%',
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(3, 1fr)',
+                        gap: '24px',
+                        padding: '10px'
+                      }}
+                    >
+                      {instagramPosts.slice(slideIndex * 3, slideIndex * 3 + 3).map((post, postIndex) => (
+                        <a
+                          key={post.id}
+                          href={post.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            display: 'block',
+                            background: 'white',
+                            borderRadius: '16px',
+                            overflow: 'hidden',
+                            textDecoration: 'none',
+                            color: '#1e293b',
+                            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15)',
+                            transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+                            position: 'relative',
+                            animation: `fadeInUp 0.6s ease-out ${postIndex * 0.1}s both`,
+                            height: '500px'
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.transform = 'translateY(-12px) scale(1.02)';
+                            e.currentTarget.style.boxShadow = '0 20px 50px rgba(0, 0, 0, 0.25)';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                            e.currentTarget.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.15)';
+                          }}
+                        >
+                          {/* Full-height Thumbnail/Preview */}
+                          <div style={{ 
+                            position: 'relative', 
+                            height: '100%',
+                            width: '100%',
+                            backgroundColor: post.type === 'reel' ? '#000' : '#f8fafc',
+                            overflow: 'hidden'
+                          }}>
+                            {post.thumbnailUrl ? (
+                              <img 
+                                src={post.thumbnailUrl} 
+                                alt={post.title}
+                                style={{
+                                  width: '100%',
+                                  height: '100%',
+                                  objectFit: 'cover',
+                                  transition: 'transform 0.6s ease'
+                                }}
+                                onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.1)'}
+                                onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+                              />
+                            ) : (
+                              <div style={{
+                                width: '100%',
+                                height: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                color: post.type === 'reel' ? 'white' : '#64748b',
+                                fontSize: '48px'
+                              }}>
+                                {post.type === 'reel' ? '🎬' : '📷'}
+                              </div>
+                            )}
+                            
+                            {/* Gradient overlay */}
+                            <div style={{
+                              position: 'absolute',
+                              bottom: 0,
+                              left: 0,
+                              right: 0,
+                              height: '50%',
+                              background: 'linear-gradient(to top, rgba(0,0,0,0.6), transparent)',
+                              pointerEvents: 'none'
+                            }} />
+                            
+                            {/* Play button for reels */}
+                            {post.type === 'reel' && (
+                              <div style={{
+                                position: 'absolute',
+                                top: '50%',
+                                left: '50%',
+                                transform: 'translate(-50%, -50%)',
+                                background: 'linear-gradient(135deg, #E4405F, #C13584)',
+                                borderRadius: '50%',
+                                width: '70px',
+                                height: '70px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                backdropFilter: 'blur(8px)',
+                                boxShadow: '0 8px 20px rgba(228, 64, 95, 0.4)',
+                                transition: 'transform 0.3s'
+                              }}>
+                                <Play size={28} color="white" fill="white" style={{ marginLeft: '4px' }} />
+                              </div>
+                            )}
+                            
+                            {/* Type badge */}
+                            <div style={{
+                              position: 'absolute',
+                              top: '16px',
+                              right: '16px',
+                              background: post.type === 'reel' 
+                                ? 'linear-gradient(135deg, #E4405F, #C13584)' 
+                                : 'linear-gradient(135deg, #667eea, #764ba2)',
+                              color: 'white',
+                              padding: '6px 14px',
+                              borderRadius: '20px',
+                              fontSize: '11px',
+                              fontWeight: '700',
+                              letterSpacing: '0.5px',
+                              backdropFilter: 'blur(8px)',
+                              boxShadow: '0 4px 12px rgba(0,0,0,0.2)'
+                            }}>
+                              {post.type === 'reel' ? '▶ REEL' : '● POST'}
+                            </div>
+                          </div>
+                        </a>
+                      ))}
+                    </div>
+                  ))
+                )}
               </div>
             </div>
 
-            {/* Navigation Arrows */}
-            {instagramPosts.length > 3 && (
-              <>
-                <button
-                  onClick={prevSlide}
-                  style={{
-                    position: 'absolute',
-                    left: '-60px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'rgba(255, 255, 255, 0.95)',
-                    border: 'none',
-                    borderRadius: '50%',
-                    width: '50px',
-                    height: '50px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    cursor: 'pointer',
-                    boxShadow: '0 8px 24px rgba(0,0,0,0.15)',
-                    transition: 'all 0.3s',
-                    zIndex: 10
-                  }}
-                  onMouseEnter={(e) => {
-                    e.target.style.transform = 'translateY(-50%) scale(1.1)';
-                    e.target.style.boxShadow = '0 12px 32px rgba(0,0,0,0.25)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.target.style.transform = 'translateY(-50%) scale(1)';
-                    e.target.style.boxShadow = '0 8px 24px rgba(0,0,0,0.15)';
-                  }}
-                >
-                  <ChevronLeft size={24} color="#00ba76" strokeWidth={3} />
-                </button>
-
-                <button
-                  onClick={nextSlide}
-                  style={{
-                    position: 'absolute',
-                    right: '-60px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'rgba(255, 255, 255, 0.95)',
-                    border: 'none',
-                    borderRadius: '50%',
-                    width: '50px',
-                    height: '50px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    cursor: 'pointer',
-                    boxShadow: '0 8px 24px rgba(0,0,0,0.15)',
-                    transition: 'all 0.3s',
-                    zIndex: 10
-                  }}
-                  onMouseEnter={(e) => {
-                    e.target.style.transform = 'translateY(-50%) scale(1.1)';
-                    e.target.style.boxShadow = '0 12px 32px rgba(0,0,0,0.25)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.target.style.transform = 'translateY(-50%) scale(1)';
-                    e.target.style.boxShadow = '0 8px 24px rgba(0,0,0,0.15)';
-                  }}
-                >
-                  <ChevronRight size={24} color="#00ba76" strokeWidth={3} />
-                </button>
-              </>
-            )}
-
             {/* Dots Navigation */}
-            {instagramPosts.length > 3 && (
+            {totalSlides > 1 && (
               <div style={{
                 display: 'flex',
                 justifyContent: 'center',
                 gap: '12px',
-                marginTop: '40px'
+                marginTop: isMobile ? '30px' : '40px'
               }}>
-                {Array.from({ length: Math.ceil(instagramPosts.length / 3) }).map((_, index) => (
+                {Array.from({ length: totalSlides }).map((_, index) => (
                   <button
                     key={index}
                     onClick={() => goToSlide(index)}
@@ -638,7 +559,7 @@ const ReviewsSection = () => {
 
         {/* View All Link */}
         <div style={{ 
-          marginTop: '50px', 
+          marginTop: isMobile ? '40px' : '50px',
           textAlign: 'center'
         }}>
           <a
@@ -646,32 +567,13 @@ const ReviewsSection = () => {
             target="_blank"
             rel="noopener noreferrer"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '10px',
-              background: '#00ba76',
-              color: 'white',
-              textDecoration: 'none',
-              fontSize: '16px',
-              fontWeight: '600',
-              padding: '14px 32px',
-              borderRadius: '30px',
-              transition: 'all 0.3s',
-              boxShadow: '0 8px 24px rgba(0, 186, 118, 0.3)'
-            }}
-            onMouseEnter={(e) => {
-              e.target.style.transform = 'translateY(-3px)';
-              e.target.style.boxShadow = '0 12px 32px rgba(0, 186, 118, 0.4)';
-              e.target.style.background = '#00a569';
-            }}
-            onMouseLeave={(e) => {
-              e.target.style.transform = 'translateY(0)';
-              e.target.style.boxShadow = '0 8px 24px rgba(0, 186, 118, 0.3)';
-              e.target.style.background = '#00ba76';
+              display: 'inline-block',
+              textDecoration: 'none'
             }}
           >
-            View all posts on Instagram
-            <ExternalLink size={18} />
+            <InteractiveHoverButton>
+              View all posts on Instagram
+            </InteractiveHoverButton>
           </a>
         </div>
       </div>
@@ -689,6 +591,82 @@ const ReviewsSection = () => {
         }
       `}</style>
     </section>
+  );
+};
+
+const InteractiveHoverButton = ({ children, onClick }) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <button
+      onClick={onClick}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      style={{
+        position: 'relative',
+        width: 'auto',
+        cursor: 'pointer',
+        overflow: 'hidden',
+        borderRadius: '9999px',
+        border: '2px solid #00ba76',
+        padding: '12px 28px',
+        textAlign: 'center',
+        fontWeight: '600',
+        background: '#ffffff',
+        color: '#00ba76',
+        fontSize: '14px',
+        transition: 'all 0.3s',
+        boxShadow: '0 4px 12px rgba(0, 186, 118, 0.2)',
+        minWidth: '200px'
+      }}
+    >
+      <div style={{ 
+        display: 'flex', 
+        alignItems: 'center', 
+        gap: '8px',
+        justifyContent: 'center',
+        position: 'relative'
+      }}>
+        <div style={{
+          height: '8px',
+          width: '8px',
+          borderRadius: '50%',
+          background: '#00ba76',
+          transition: 'all 0.3s',
+          transform: isHovered ? 'scale(100)' : 'scale(1)',
+          flexShrink: 0
+        }}></div>
+        <span style={{
+          display: 'inline-block',
+          transition: 'all 0.3s',
+          transform: isHovered ? 'translateX(60px)' : 'translateX(0)',
+          opacity: isHovered ? 0 : 1,
+          whiteSpace: 'nowrap'
+        }}>
+          {children}
+        </span>
+      </div>
+      <div style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        zIndex: 10,
+        display: 'flex',
+        height: '100%',
+        width: '100%',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '8px',
+        transition: 'all 0.3s',
+        transform: isHovered ? 'translateX(0)' : 'translateX(100%)',
+        opacity: isHovered ? 1 : 0,
+        color: '#ffffff',
+        paddingLeft: '4px'
+      }}>
+        <span style={{ whiteSpace: 'nowrap' }}>{children}</span>
+        <ArrowRight size={18} style={{ flexShrink: 0 }} />
+      </div>
+    </button>
   );
 };
 

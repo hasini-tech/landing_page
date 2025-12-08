@@ -214,36 +214,9 @@ const Footer = () => {
                 >
                   <FaInstagram />
                 </a>
-                <a 
-                  href="https://linkedin.com" 
-                  style={{...styles.socialIcon, ...styles.linkedinIcon}} 
-                  className="social-icon linkedin-icon" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  aria-label="LinkedIn"
-                >
-                  <FaLinkedinIn />
-                </a>
-                <a 
-                  href="https://twitter.com" 
-                  style={{...styles.socialIcon, ...styles.twitterIcon}} 
-                  className="social-icon twitter-icon" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  aria-label="Twitter"
-                >
-                  <FaTwitter />
-                </a>
-                <a 
-                  href="https://youtube.com" 
-                  style={{...styles.socialIcon, ...styles.youtubeIcon}} 
-                  className="social-icon youtube-icon" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  aria-label="YouTube"
-                >
-                  <FaYoutube />
-                </a>
+                ````
+               
+                
               </div>
             </div>
           </div>
